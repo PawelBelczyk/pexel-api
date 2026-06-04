@@ -1,0 +1,36 @@
+<h1>Pexels Gallery</h1>
+
+<%= form_with url: root_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :collection_id, "Pexels Collection ID" %>
+    <%= form.text_field :collection_id, value: @collection_id %>
+  </div>
+
+  <%= form.submit "Show photos" %>
+<% end %>
+
+<% if @error.present? %>
+  <p><%= @error %></p>
+<% end %>
+
+<hr>
+
+<div>
+  <% @photos.each do |photo| %>
+    <div style="margin-bottom: 30px;">
+      <%= image_tag photo.dig("src", "medium"), alt: photo["alt"] %>
+
+      <p>
+        Photo by
+        <%= link_to photo["photographer"], photo["photographer_url"] %>
+        on
+        <%= link_to "Pexels", photo["url"] %>
+      </p>
+    </div>
+  <% end %>
+</div>
+
+<p>
+  Photos provided by
+  <%= link_to "Pexels", "https://www.pexels.com" %>
+</p>
